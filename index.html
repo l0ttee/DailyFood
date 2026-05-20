@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DailyFood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">Mat</span>
+        <span class="logo-text">DailyFood</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="logg">
+          <span class="nav-icon">✏️</span> Logg måltid
+        </button>
+        <button class="nav-btn" data-view="kalender">
+          <span class="nav-icon">📅</span> Kalender
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="dagens-teller" class="teller-boks">
+          <div class="teller-tall">—</div>
+          <div class="teller-label">måltider i dag</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- LOGG VIEW -->
+      <section id="view-logg" class="view active">
+        <div class="view-header">
+          <h1>Hva har du spist?</h1>
+          <p class="subtext" id="dato-label"></p>
+        </div>
+
+       <div class="input-kort">
+  <input
+    type="text"
+    id="maaltid-input"
+    class="maaltid-input"
+    placeholder="F.eks. snackplate"
+    maxlength="200"
+  />
+
+  <textarea
+    id="beskrivelse-input"
+    class="maaltid-input"
+    placeholder="Valgfritt: ingredienser, oppskrift, hvordan det smakte..."
+    maxlength="500"
+  ></textarea>
+
+  <div class="input-rad">
+    <input type="time" id="tid-input" class="tid-input" />
+    <button id="legg-til-btn" class="legg-til-btn">Legg til</button>
+  </div>
+</div>
+
+        <div class="dag-liste-wrapper">
+          <h2 class="seksjon-tittel">I dag</h2>
+          <ul id="dag-liste" class="dag-liste">
+            <li class="tom-melding">Ingen måltider logget ennå i dag.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- KALENDER VIEW -->
+      <section id="view-kalender" class="view">
+        <div class="view-header">
+          <h1>Kalender</h1>
+          <div class="kalender-kontroller">
+            <div class="periode-valg">
+              <button class="periode-btn active" data-periode="maaned">Måned</button>
+              <button class="periode-btn" data-periode="uke">Uke</button>
+              <button class="periode-btn" data-periode="aar">År</button>
+            </div>
+            <div class="nav-piler">
+              <button id="forrige-btn" class="pil-btn">←</button>
+              <span id="periode-label" class="periode-label"></span>
+              <button id="neste-btn" class="pil-btn">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="kalender-innhold" class="kalender-innhold"></div>
+
+        <!-- Dag-detaljer panel -->
+        <div id="dag-panel" class="dag-panel skjult">
+          <div class="dag-panel-header">
+            <h3 id="dag-panel-tittel"></h3>
+            <button id="lukk-dag-panel" class="lukk-btn">✕</button>
+          </div>
+          <ul id="dag-panel-liste" class="dag-panel-liste"></ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
